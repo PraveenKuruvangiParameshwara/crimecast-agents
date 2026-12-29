@@ -7,7 +7,7 @@ with leaked information removed.
 ## Start the web app
 
 ```bash
-cd /Users/praveenkuruvangiparameshwara/Documents/Ditto/crimecast-agents
+cd crimecast-agents
 source .venv/bin/activate
 streamlit run app/app.py --server.port 8502
 ```
