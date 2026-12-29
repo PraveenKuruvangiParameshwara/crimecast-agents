@@ -1,0 +1,51 @@
+{
+  "classes": [
+    "Burglary",
+    "Drugs",
+    "Fraud",
+    "Other",
+    "Property damage",
+    "Theft",
+    "Vehicle",
+    "Violent"
+  ],
+  "train_rows": 558276,
+  "test_rows": 64978,
+  "test_from": "2025-12-17",
+  "test_to": "2026-12-17",
+  "trees": 1162,
+  "scores": {
+    "Always guess the common classes": {
+      "accuracy": 0.25510172673828063,
+      "top3_accuracy": 0.6800455538797747,
+      "macro_f1": 0.050812958285307894,
+      "log_loss": 1.9327947909341152,
+      "calibration_error": 0.09806409088597684
+    },
+    "LightGBM (where and when only)": {
+      "accuracy": 0.3833451321985903,
+      "top3_accuracy": 0.7421281048970421,
+      "macro_f1": 0.17465389121089964,
+      "log_loss": 1.6687062837013689,
+      "calibration_error": 0.00877136850468073
+    }
+  },
+  "importance": {
+    "hour": 0.1636,
+    "mix_Theft": 0.1237,
+    "lon": 0.1141,
+    "lat": 0.1116,
+    "mix_Drugs": 0.0879,
+    "mix_Other": 0.0724,
+    "mix_Vehicle": 0.0593,
+    "mix_Violent": 0.0587,
+    "mix_Burglary": 0.0397,
+    "volume": 0.0351,
+    "district_code": 0.0318,
+    "mix_Fraud": 0.0301,
+    "mix_Property damage": 0.0232,
+    "day": 0.0198,
+    "dow": 0.0188,
+    "month": 0.0102
+  }
+}

@@ -1,0 +1,45 @@
+{
+ "seconds": 143,
+ "chapters": [
+  {
+   "title": "Introduction",
+   "start": 0
+  },
+  {
+   "title": "Architecture",
+   "start": 10
+  },
+  {
+   "title": "Forecast flowchart",
+   "start": 35
+  },
+  {
+   "title": "Crime type flowchart",
+   "start": 52
+  },
+  {
+   "title": "Next week tab",
+   "start": 65
+  },
+  {
+   "title": "Scorecard tab",
+   "start": 78
+  },
+  {
+   "title": "Explore tab",
+   "start": 96
+  },
+  {
+   "title": "Long-term trends tab",
+   "start": 105
+  },
+  {
+   "title": "Where and when tab",
+   "start": 115
+  },
+  {
+   "title": "Limits",
+   "start": 134
+  }
+ ]
+}

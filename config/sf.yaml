@@ -1,0 +1,30 @@
+# Everything city-specific lives here. To add a city, copy this file and change it.
+city: San Francisco
+center: [37.7749, -122.4314]
+bbox: {lat: [37.70, 37.84], lon: [-122.52, -122.35]}
+h3_resolution: 8          # hexagons of roughly 0.7 km2
+week_anchor: W-SUN        # weeks end on Sunday
+
+sources:
+  - name: current          # 2018 onward, updated daily
+    dataset: wg3w-h783
+    columns: {datetime: incident_datetime, date: null, time: null, category: incident_category,
+              incident_id: incident_number, district: police_district, lat: latitude, lon: longitude}
+  - name: historical       # 2003 to May 2018, different category system
+    dataset: tmnf-yvry
+    columns: {datetime: null, date: date, time: time, category: category,
+              incident_id: incidntnum, district: pddistrict, lat: y, lon: x}
+base_url: https://data.sf.gov/resource
+
+# Forecast groups, matched on the upper-cased category. Unlisted categories are "Other".
+# Administrative records that are not crimes are dropped.
+groups:
+  Theft: [LARCENY THEFT, LARCENY/THEFT]
+  Vehicle: [MOTOR VEHICLE THEFT, "MOTOR VEHICLE THEFT?", VEHICLE THEFT]
+  Burglary: [BURGLARY]
+  Violent: [ASSAULT, ROBBERY, HOMICIDE, RAPE]
+  Property damage: [MALICIOUS MISCHIEF, VANDALISM, ARSON]
+  Drugs: [DRUG OFFENSE, DRUG VIOLATION, DRUG/NARCOTIC]
+  Fraud: [FRAUD, FORGERY AND COUNTERFEITING, FORGERY/COUNTERFEITING, EMBEZZLEMENT]
+drop: [NON-CRIMINAL, CASE CLOSURE, COURTESY REPORT, LOST PROPERTY, RECOVERED VEHICLE,
+       MISCELLANEOUS INVESTIGATION, VEHICLE IMPOUNDED, VEHICLE MISPLACED, FIRE REPORT, NAN, ""]

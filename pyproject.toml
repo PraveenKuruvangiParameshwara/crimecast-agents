@@ -1,0 +1,22 @@
+[project]
+name = "crimecast-agents"
+version = "2.0.0"
+description = "Weekly crime hotspot forecasting for San Francisco"
+requires-python = ">=3.11,<3.13"
+dependencies = ["numpy<2", "pandas>=2.2,<3", "pyarrow<19", "duckdb", "scikit-learn", "lightgbm", "h3>=4",
+                "streamlit", "pydeck", "plotly", "requests", "pyyaml",
+                "optuna", "statsmodels", "pytorch-tabnet", "torch>=2.2", "tabulate"]
+
+[project.optional-dependencies]
+# Pretrained forecaster. The pins suit Intel Macs, where PyTorch stops at 2.2.
+foundation = ["torch>=2.2", "chronos-forecasting<2", "transformers<4.50"]
+dev = ["pytest"]
+# Rebuilds the guide video (tools/make_video.py).
+video = ["imageio-ffmpeg", "playwright"]
+
+[build-system]
+requires = ["setuptools>=61"]
+build-backend = "setuptools.build_meta"
+
+[tool.setuptools.packages.find]
+where = ["src"]
