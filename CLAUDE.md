@@ -25,13 +25,23 @@ resume, add a model or city, test) is in `.claude/skills/crimecast-pipeline/SKIL
 - Versions: `numpy<2`, `torch==2.2.2`, `pyarrow<19`.
 - Do not stop the Streamlit app of the user's `Apple_watch` project on port 8501.
 
-## State on 19 December 2026
+## State on 29 December 2026
 
-- Done: data to 17 Dec 2026, forecasting backtest, daily ARIMA, app classifier, app, 16 tests passing.
+- Done: data to 17 Dec 2026, forecasting backtest, daily ARIMA, app classifier, app. Agent layer added 29 Dec
+  (`src/crimecast/agents/`: tools, guardrail, analyst, MCP server, A2A, briefing; app tab; 24 tests). Pushed to
+  https://github.com/PraveenKuruvangiParameshwara/crimecast-agents (main).
 - Unfinished: tuned classifier comparison (`./finish.sh`), then check `reports/models.json` and
   `reports/stress.json`, view the app in a real browser, add the classifier and check results to
   `README.md`.
 - Later ideas: census data and bias analysis, Boston (its dataset is not in the originals),
   follow-up paper or IEEE correction (co-author should be told about the leakage), check whether
   Chronos-2's training data overlaps the test year.
-- The project is not a git repository.
+- Git: repository on `main`, remote `origin` above. Push only when the user asks.
+- Agents are read-only. They must never train, never import LightGBM or PyTorch, and never edit pass marks.
+- Not built from the plan: deep spatio-temporal model, SHAP, fairness analysis, monitoring, OCR (README Roadmap).
+
+## Keeping track of updates
+
+After any change that affects results, rules, setup or the app, update in the same turn: `CHANGELOG.md` (new
+entry on top, with the date), the README (commands, tables, roadmap status) and the "State" section above. The
+skill `.claude/skills/crimecast-pipeline/SKILL.md` holds how-to steps; update it when a command or step changes.

@@ -31,6 +31,7 @@ Run only one training script at a time.
 | Long-term trends | 2003 to now |
 | Full tables | Every score, confusion matrix and per-class result |
 | Where and when | Likely crime type for a place and time |
+| Ask the analyst | Weekly briefing (numbers checked against the data) and a question box |
 | How it works | Narrated video, then a beginner's guide: architecture, flowcharts, models, methods, metrics, glossary |
 
 ## Results so far
@@ -57,6 +58,66 @@ most common type; top-3 74.2% against 68.0%.
 
 The comparison of all five classifiers is not finished yet.
 
+## Agents, MCP and A2A
+
+A read-only layer over the finished results, in `src/crimecast/agents/`. It never trains, and it imports
+neither LightGBM nor PyTorch.
+
+```bash
+pip install -e ".[agents]"                     # mcp, httpx, uvicorn
+python -m crimecast.agents.mcp_server          # MCP over stdio
+python -m crimecast.agents.mcp_server --http   # MCP over HTTP, 127.0.0.1:8765
+python -m crimecast.agents.a2a all             # A2A agents: analyst 9101, guardrail 9102, reporter 9103
+```
+
+**Use the MCP server from Claude Code:**
+`claude mcp add crimecast -- /full/path/to/crimecast-agents/.venv/bin/python -m crimecast.agents.mcp_server`
+
+**Use it from Claude Desktop:** add this to `claude_desktop_config.json`, with your own full path:
+
+```json
+{"mcpServers": {"crimecast": {"command": "/full/path/to/crimecast-agents/.venv/bin/python",
+                              "args": ["-m", "crimecast.agents.mcp_server"]}}}
+```
+
+| Tool | What it returns |
+|---|---|
+| `forecast_summary`, `get_metrics` | Serving model and scores against the best simple baseline |
+| `hotspots`, `explain_cell` | Busiest cells next week; expected vs usual for a point |
+| `citywide_interval` | Conformal range for next week's total, with coverage measured on held-back weeks |
+| `classifier_metrics`, `stress_results` | Category model scores; pass/fail checks (or "not run") |
+| `weekly_briefing` | Plain-English text, every number checked against the data |
+| `search_docs` | Search of README, CLAUDE.md, skill and audit notes |
+| `guardrail_audit` | Feature lists, tuning window and pass marks against the project rules |
+| `ask_analyst` | A question in words; the analyst picks tools and quotes them |
+
+**Guardrail.** `guardrail.py` turns the CLAUDE.md rules into checks: no incident code, description,
+subcategory or resolution as an input; tune before the test year; the pass marks in `stress.py` must equal the
+values frozen in `guardrail.py`. Changing a pass mark therefore needs a visible edit in two places.
+
+**A2A.** Three agents, each a web app with an agent card at `/.well-known/agent-card.json` and JSON-RPC
+`message/send` at `/`. The reporter asks the guardrail agent first and withholds the report if it fails, then asks
+the analyst for the briefing. MCP gives an agent its tools; A2A lets agents ask each other.
+
+**LLM mode (optional).** `pip install anthropic`, set `ANTHROPIC_API_KEY`, then
+`analyst.ask(question, use_llm=True)`. Claude gets the same read-only tools. This path is tested with a fake
+client only, not against the live API. The default rule-based mode needs neither.
+
+## Roadmap
+
+| Item | Status |
+|---|---|
+| MCP server, analyst and guardrail agents, A2A services, weekly briefing, conformal range, app tab | Done (2026-12-29) |
+| Finish the tuned classifier comparison (`./finish.sh`), then add its results here | Not done |
+| Spatio-temporal deep model (graph network over H3 cells) and Temporal Fusion Transformer | Not done: hours of training; must run in a process without LightGBM |
+| SHAP explanations on the tree models | Not done |
+| Retrieval answers with a language model (embeddings instead of TF-IDF) | Not done |
+| Fairness and bias analysis with census data | Not done |
+| Drift monitoring, retraining triggers, CI running the stress tests | Not done |
+| OCR / document AI | Not done; only worth it with a real document source (scanned bulletins, PDF reports) |
+
+Every change is logged in [`CHANGELOG.md`](CHANGELOG.md).
+
 ## Set up from scratch
 
 Needs Python 3.11. On macOS, LightGBM also needs `brew install libomp`.
@@ -64,7 +125,7 @@ Needs Python 3.11. On macOS, LightGBM also needs `brew install libomp`.
 ```bash
 python3.11 -m venv .venv
 source .venv/bin/activate
-pip install "numpy<2" -e ".[foundation,dev]"
+pip install "numpy<2" -e ".[foundation,agents,dev]"
 ./run_all.sh --download         # fetch data, train and evaluate; takes hours
 pytest -q
 ```
@@ -72,7 +133,7 @@ pytest -q
 ## Stress tests and checks
 
 ```bash
-pytest -q                     # bad input, a million rows, whole pipeline and every app screen (~6 min)
+pytest -q                     # agents (fast, `pytest tests/test_agents.py`), bad input, a million rows, whole pipeline and every app screen (~6 min)
 python -m crimecast.stress      # after run_all.sh: pass/fail checks on the trained models
 ```
 

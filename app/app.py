@@ -12,6 +12,7 @@ import streamlit as st
 
 from howitworks import render as render_how
 from scorecard import render as render_scorecard
+from analyst_tab import render as render_analyst
 from crimecast.config import PROCESSED, REPORTS, load
 
 st.set_page_config(page_title="SF Crime Forecast", layout="wide")
@@ -68,8 +69,10 @@ if missing:
 fc = report("forecast")
 st.caption("Reported incidents from DataSF. Forecasts describe where reports are likely, not who offends. "
            "Police records reflect what gets reported and enforced, not all crime.")
-tab_next, tab_score, tab_explore, tab_trend, tab_card, tab_what, tab_how = st.tabs(
-    ["Next week", "Scorecard", "Explore", "Long-term trends", "Full tables", "Where and when", "How it works"])
+tab_next, tab_score, tab_explore, tab_trend, tab_card, tab_what, tab_ask, tab_how = st.tabs(
+    ["Next week", "Scorecard", "Explore", "Long-term trends", "Full tables", "Where and when", "Ask the analyst", "How it works"])
+with tab_ask:
+    render_analyst()
 with tab_how:
     render_how()
 with tab_score:
